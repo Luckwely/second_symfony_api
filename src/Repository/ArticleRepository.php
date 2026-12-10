@@ -16,6 +16,30 @@ class ArticleRepository extends ServiceEntityRepository
         parent::__construct($registry, Article::class);
     }
 
+    public function findLatestWithFilter(?string $search = null, ?string $sort = "DESC"): array
+    {
+        $qb = $this->createQueryBuilder('a');
+
+        if ($search !== null && $search !== '') {
+            $qb->andWhere('a.title Like :search OR a.description LIKE :search')
+                ->setParameter('search', '%'. $search .'%');
+        }
+
+        if ($sort !== null && $sort !== '') {
+            $qb->orderBy('a.createdAt', $sort);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
+    public function save(Article $article)
+    {
+        $this->getEntityManager()->persist($article);
+        $this->getEntityManager()->flush();
+
+        return $article;
+    }
+
 //    /**
 //     * @return Article[] Returns an array of Article objects
 //     */
