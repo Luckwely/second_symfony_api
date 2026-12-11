@@ -22,5 +22,8 @@ final readonly class CreateArticleDTO
         )]
         public ?string $description = null,
 
+        #[Assert\NotBlank(message: 'la categorie est obligatoire')]
+        public int $categoryId
+
     ) {}
 }

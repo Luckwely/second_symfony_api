@@ -11,15 +11,15 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ListArticleController extends AbstractController
 {
     #[Route('/api/articles', name: 'article.index', methods:['GET'], format:'json')]
-    public function index(Request $request, ArticleService $service): JsonResponse
+    public function __invoke(Request $request, ArticleService $service): JsonResponse
     {
         $search = (string) $request->query->get('search');
-        $sort = (string) $request->query->get('search');
+        $sort = (string) $request->query->get('sort');
 
         $articles = $service->findLatestWithFilter($search, $sort); 
 
         return $this->json([
-            'message' => 'List Article',
+            'message' => 'List Articles',
             'articles' => $articles
         ]);
     }

@@ -24,7 +24,7 @@ class CategoryRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
-    public function findWithFilters(?string $search = null, ?string $sort = 'DESC'): array
+    public function findWithFilters(?string $search = null, ?string $sort = "DESC"): array
     {
         $qb = $this->createQueryBuilder("c");
 

@@ -6,6 +6,7 @@ use App\DTO\Category\CreateCategoryDTO;
 use App\Entity\Category;
 use App\Repository\CategoryRepository;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Flex\Response;
 
 final class CategoryService
 {
@@ -31,6 +32,12 @@ final class CategoryService
     public function findById(int $id)
     {
         $category = $this->categoryRepository->find($id);
+
+        if (!$category) {
+            throw new NotFoundHttpException(
+                "Category not found"
+            );
+        }
 
         $articles = [];
 

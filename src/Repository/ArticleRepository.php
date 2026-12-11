@@ -2,7 +2,9 @@
 
 namespace App\Repository;
 
+use App\DTO\Article\CreateArticleDTO;
 use App\Entity\Article;
+use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -18,7 +20,7 @@ class ArticleRepository extends ServiceEntityRepository
 
     public function findLatestWithFilter(?string $search = null, ?string $sort = "DESC"): array
     {
-        $qb = $this->createQueryBuilder('a');
+        $qb = $this->createQueryBuilder("a");
 
         if ($search !== null && $search !== '') {
             $qb->andWhere('a.title Like :search OR a.description LIKE :search')
@@ -32,8 +34,13 @@ class ArticleRepository extends ServiceEntityRepository
         return $qb->getQuery()->getResult();
     }
 
-    public function save(Article $article)
+    public function save(CreateArticleDTO $dto, Category $category): Article
     {
+        $article = new Article();
+        $article->setTitle($dto->title);
+        $article->setDescription($dto->description);
+        $article->setCategory($category);
+
         $this->getEntityManager()->persist($article);
         $this->getEntityManager()->flush();
 
